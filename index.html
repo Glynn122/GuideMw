@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GuideMw — Malawi How-To Guides</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f7fafc;color:#111;line-height:1.5}
+    .wrap{max-width:1000px;margin:20px auto;padding:16px}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .mark{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,#0b6efd,#06b6d4);display:grid;place-items:center;color:#fff;font-weight:700}
+    h1{margin:0;font-size:24px}
+    .lead{color:#555;margin-top:4px}
+    .search-bar{display:flex;margin:16px 0}
+    .search-bar input{flex:1;padding:10px;border-radius:8px 0 0 8px;border:1px solid #ccc}
+    .search-bar button{padding:10px;border:none;background:#0b6efd;color:#fff;border-radius:0 8px 8px 0;cursor:pointer}
+    .categories{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0}
+    .category{flex:1 1 150px;background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05);text-align:center;cursor:pointer;transition:transform 0.2s}
+    .category:hover{transform:scale(1.02);background:#0b6efd;color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+    .card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05);cursor:pointer;transition:transform 0.2s}
+    .card:hover{transform:scale(1.02)}
+    .card h3{margin:0 0 8px;font-size:18px;color:#0b6efd}
+    .card p{margin:0;color:#555;font-size:14px}
+    footer{text-align:center;color:#777;font-size:13px;margin-top:30px;padding-top:10px;border-top:1px solid #e2e8f0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">GM</div>
+        <div>
+          <h1>GuideMw</h1>
+          <div class="lead">Step-by-step how-to guides for everyday life in Malawi.</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <input id="searchInput" placeholder="Search guides e.g. ESCOM, nsima, CV">
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="categories">
+      <div class="category" data-cat="Finance">Finance & Business</div>
+      <div class="category" data-cat="DailyLife">Daily Life & Utilities</div>
+      <div class="category" data-cat="Food">Food & Cooking</div>
+      <div class="category" data-cat="Education">Education & Career</div>
+      <div class="category" data-cat="Tourism">Tourism & Travel</div>
+      <div class="category" data-cat="Government">Government & Legal Services</div>
+    </div>
+
+    <div class="grid" id="guideGrid"></div>
+
+    <footer>
+      &copy; 2025 GuideMw — All content original and Malawi-focused.
+    </footer>
+  </div>
+
+  <script>
+    let guides = [];
+    let loadedCount = 0;
+    const loadStep = 20;
+
+    async function loadGuides(){
+      try{
+        const res = await fetch('guides.json');
+        guides = await res.json();
+        renderGuides(guides.slice(0, loadStep));
+        loadedCount = loadStep;
+      }catch(e){
+        console.error("Failed to load guides", e);
+      }
+    }
+
+    const grid = document.getElementById('guideGrid');
+
+    function renderGuides(list){
+      list.forEach(g=>{
+        const card = document.createElement('div');
+        card.className='card';
+        card.innerHTML=`<h3>${g.title}</h3><p>${g.desc}</p>`;
+        card.onclick=()=>{window.location.href='guide.html?id='+g.id};
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = guides.filter(g=>g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+      grid.innerHTML='';
+      renderGuides(filtered);
+    });
+
+    document.getElementById('searchInput').addEventListener('keyup', e=>{
+      if(e.key==='Enter') document.getElementById('searchBtn').click();
+    });
+
+    document.querySelectorAll('.category').forEach(cat=>{
+      cat.addEventListener('click',()=>{
+        const category = cat.getAttribute('data-cat');
+        const filtered = guides.filter(g=>g.category===category);
+        grid.innerHTML='';
+        renderGuides(filtered);
+      });
+    });
+
+    // Infinite scroll
+    window.addEventListener('scroll',()=>{
+      if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 100){
+        const next = guides.slice(loadedCount, loadedCount + loadStep);
+        if(next.length){
+          renderGuides(next);
+          loadedCount += next.length;
+        }
+      }
+    });
+
+    loadGuides();
+  </script>
+</body>
+</html>

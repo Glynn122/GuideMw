@@ -1,0 +1,167 @@
+[
+  {
+    "id":1,
+    "title":"How to Top Up ESCOM Prepaid Meter",
+    "desc":"Buy electricity tokens and load them into your meter.",
+    "category":"DailyLife",
+    "needs":["Money","ESCOM prepaid meter number","Vendor or mobile app"],
+    "steps":["Locate your meter number","Buy tokens","Enter token in meter","Confirm balance"],
+    "tips":["Double-check meter number","Keep receipt"],
+    "warnings":["Use trusted vendors","Do not share meter number publicly"],
+    "related":[2,3]
+  },
+  {
+    "id":2,
+    "title":"How to Cook Nsima",
+    "desc":"Step-by-step guide to make nsima.",
+    "category":"Food",
+    "needs":["Maize flour","Water","Pot and spoon"],
+    "steps":["Boil water","Add maize flour gradually while stirring","Cook until thick","Serve with relish"],
+    "tips":["Stir continuously to avoid lumps"],
+    "warnings":["Hot nsima can burn"],
+    "related":[1,4]
+  },
+  {
+    "id":3,
+    "title":"How to Open a Bank Account in Malawi",
+    "desc":"Simple steps to open a bank account in Malawi.",
+    "category":"Finance",
+    "needs":["National ID","Minimum deposit","Choose a bank branch"],
+    "steps":["Choose a bank","Visit the branch or online","Fill application form","Submit ID and deposit","Wait for confirmation"],
+    "tips":["Choose low-fee banks","Keep records of all transactions"],
+    "warnings":["Do not share account details publicly"],
+    "related":[4,5]
+  },
+  {
+    "id":4,
+    "title":"How to Start Poultry Farming with K50,000",
+    "desc":"Start small-scale chicken farming in Malawi.",
+    "category":"Finance",
+    "needs":["K50,000","Chicks","Feed","Coop"],
+    "steps":["Buy chicks","Build coop","Feed daily","Sell eggs or meat"],
+    "tips":["Start small","Track expenses and sales"],
+    "warnings":["Protect birds from disease"],
+    "related":[2,3]
+  },
+  {
+    "id":5,
+    "title":"How to Get a National ID in Malawi",
+    "desc":"Step-by-step guide to get your National ID.",
+    "category":"Government",
+    "needs":["Birth certificate","Two passport photos","Local council letter"],
+    "steps":["Go to local National Registration Office","Submit required documents","Fill application form","Wait for collection notice"],
+    "tips":["Check office hours","Bring original documents"],
+    "warnings":["Do not use fake documents"],
+    "related":[3,4]
+  },
+  {
+    "id":6,
+    "title":"How to Book Hotels in Malawi",
+    "desc":"Find and book lodges, hotels or Airbnb safely.",
+    "category":"Tourism",
+    "needs":["Internet","Budget","Travel dates"],
+    "steps":["Search online or use Booking.com / Airbnb","Check reviews","Confirm booking and payment"],
+    "tips":["Book in advance","Compare prices"],
+    "warnings":["Avoid scams"],
+    "related":[2,3]
+  },
+  {
+    "id":7,
+    "title":"How to Buy Airtel/TNM Airtime",
+    "desc":"Recharge your phone using mobile money or vendors.",
+    "category":"DailyLife",
+    "needs":["Money","Phone number","Mobile money or vendor"],
+    "steps":["Choose vendor or app","Enter phone number","Pay","Receive confirmation","Check balance"],
+    "tips":["Use trusted vendors"],
+    "warnings":["Do not share PINs"],
+    "related":[1,3]
+  },
+  {
+    "id":8,
+    "title":"How to Apply to UNIMA",
+    "desc":"Step-by-step guide to apply to University of Malawi.",
+    "category":"Education",
+    "needs":["O-Level and A-Level certificates","Application form","ID"],
+    "steps":["Check courses available","Fill application","Submit documents","Wait for selection"],
+    "tips":["Check deadlines","Follow instructions carefully"],
+    "warnings":["Submit genuine documents"],
+    "related":[9,10]
+  },
+  {
+    "id":9,
+    "title":"How to Write a CV for Malawi Jobs",
+    "desc":"Create a clear CV for local job applications.",
+    "category":"Education",
+    "needs":["Personal info","Work experience","Education info"],
+    "steps":["Start with personal details","Add education","Add work experience","Add skills","Proofread CV"],
+    "tips":["Keep CV simple and clear","Tailor CV to job"],
+    "warnings":["Do not lie on CV"],
+    "related":[8,10]
+  },
+  {
+    "id":10,
+    "title":"How to Start a Small Business with K50,000",
+    "desc":"Ideas for small businesses you can start with limited capital.",
+    "category":"Finance",
+    "needs":["K50,000","Business idea","Basic tools"],
+    "steps":["Choose business","Plan budget","Buy materials","Start selling","Track profits"],
+    "tips":["Start small","Keep records"],
+    "warnings":["Avoid risky investments"],
+    "related":[3,4]
+  },
+  {
+    "id":11,
+    "title":"How to Get Selected for a Government Job",
+    "desc":"Steps to increase your chances of securing a government job in Malawi.",
+    "category":"Education",
+    "needs":["National ID","Certificates","Application forms"],
+    "steps":["Check job vacancies","Submit application","Prepare for interview","Follow up"],
+    "tips":["Apply early","Tailor application"],
+    "warnings":["Do not submit fake documents"],
+    "related":[9,5]
+  },
+  {
+    "id":12,
+    "title":"How to Apply for a Passport in Malawi",
+    "desc":"Guide to obtain a Malawi passport.",
+    "category":"Government",
+    "needs":["National ID","Birth certificate","Photos","Application form"],
+    "steps":["Visit Immigration office","Submit documents","Pay fees","Collect passport"],
+    "tips":["Check office hours","Bring originals"],
+    "warnings":["Do not use fake documents"],
+    "related":[5,11]
+  },
+  {
+    "id":13,
+    "title":"How to Get WaterBoard Top-up",
+    "desc":"Pay your water bill and top up your account.",
+    "category":"DailyLife",
+    "needs":["Money","Account number","Mobile money or bank"],
+    "steps":["Check account balance","Choose payment method","Make payment","Confirm top-up"],
+    "tips":["Keep receipts"],
+    "warnings":["Avoid unofficial agents"],
+    "related":[1,7]
+  },
+  {
+    "id":14,
+    "title":"How to Apply for PrEP",
+    "desc":"Steps to get pre-exposure prophylaxis (HIV prevention) in Malawi.",
+    "category":"Health",
+    "needs":["Medical ID","Clinic appointment"],
+    "steps":["Visit clinic","Consult healthcare provider","Receive prescription"],
+    "tips":["Follow dosage instructions"],
+    "warnings":["Do not self-medicate"],
+    "related":[15,16]
+  },
+  {
+    "id":15,
+    "title":"How to Register for NHIF",
+    "desc":"Register for National Health Insurance in Malawi.",
+    "category":"Health",
+    "needs":["National ID","Payment method"],
+    "steps":["Go to NHIF office","Fill registration form","Submit ID","Receive confirmation"],
+    "tips":["Keep documents safe"],
+    "warnings":["Avoid fake agents"],
+    "related":[14,16]
+  }
+]

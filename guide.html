@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GuideMw — Guide Detail</title>
+  <style>
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#f7fafc;color:#111;line-height:1.5}
+    .wrap{max-width:900px;margin:20px auto;padding:16px}
+    h1{font-size:24px;margin-bottom:10px}
+    h2{font-size:20px;margin-top:16px}
+    h3{font-size:16px;margin:12px 0 6px;color:#0b6efd}
+    ol,ul{padding-left:20px;margin:6px 0}
+    .tips, .warnings{background:#f1f5f9;padding:10px;margin:10px 0;border-left:4px solid #0b6efd;border-radius:6px}
+    .related{margin-top:14px}
+    .related a{display:block;color:#0b6efd;text-decoration:none;margin:3px 0}
+    .related a:hover{text-decoration:underline}
+    footer{text-align:center;color:#777;font-size:13px;margin-top:30px;padding-top:10px;border-top:1px solid #e2e8f0}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="guideContent">Loading guide...</div>
+  <footer>
+    &copy; 2025 GuideMw — All content original and Malawi-focused.
+  </footer>
+
+  <script>
+    let guides = [];
+
+    async function loadGuides() {
+      try{
+        const res = await fetch('guides.json');
+        guides = await res.json();
+        renderGuide();
+      }catch(e){
+        console.error(e);
+        document.getElementById('guideContent').innerHTML='<p>Failed to load guide.</p>';
+      }
+    }
+
+    function renderGuide(){
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || 1;
+      const g = guides.find(x=>x.id===id) || guides[0];
+      const wrap = document.getElementById('guideContent');
+
+      wrap.innerHTML=`
+        <h1>${g.title}</h1>
+        <p>${g.desc}</p>
+
+        ${g.needs && g.needs.length ? `<h2>Things You'll Need</h2><ul>${g.needs.map(n=>'<li>'+n+'</li>').join('')}</ul>` : ''}
+        ${g.steps && g.steps.length ? `<h2>Steps</h2><ol>${g.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>` : ''}
+        ${g.tips && g.tips.length ? `<div class="tips"><strong>Tips:</strong><ul>${g.tips.map(t=>'<li>'+t+'</li>').join('')}</ul></div>` : ''}
+        ${g.warnings && g.warnings.length ? `<div class="warnings"><strong>Warnings:</strong><ul>${g.warnings.map(w=>'<li>'+w+'</li>').join('')}</ul></div>` : ''}
+        ${g.related && g.related.length ? `<div class="related"><h3>Related Guides</h3>${g.related.map(rid=>{
+          const rg = guides.find(x=>x.id===rid);
+          return rg?`<a href="guide.html?id=${rg.id}">${rg.title}</a>`:'';
+        }).join('')}</div>` : ''}
+      `;
+    }
+
+    loadGuides();
+  </script>
+</body>
+</html>
